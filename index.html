@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha calculadora </title>
+</head>
+<style>
+    body{
+        height: 100vh;
+        display: flex;
+        justify-content:center ;
+        align-items: center;
+        margin: 0%;
+        background-color: blue;
+    }
+    .tela_calculadora{
+        background-color: aquamarine;
+        padding: 15px;
+        border-radius: 20px;
+        width: 250px;
+       text-align: center;
+    }
+    #texto{
+        font-size:15px;
+        display:flex ;
+        justify-content: center;
+    }
+    button{
+        border-color: rgb(255, 255, 255);
+        border: 2px solid black ;
+    }
+    #img{
+        justify-content: center;
+        display:flex;
+        height: 70px;
+        width: 70%;
+        margin: 15%;
+    }
+
+</style>
+<body> 
+
+    <div class="tela_calculadora" >
+        <h1 id="texto">Minha calculadora </h1>
+        <input type="text" id="display">
+        <div class="butao">
+            <button onclick="add('7')">7</button>
+            <button onclick="add('8')">8</button>
+            <button onclick="add('9')">9</button>
+            <button onclick="add('/')">/</button>
+            <br>
+            <button onclick="add('4')">4</button>
+            <button onclick="add('5')">5</button>
+            <button onclick="add('6')">6</button>
+            <button onclick="add('*')">*</button>
+            <br>
+            <button onclick="add('3')">3</button>
+            <button onclick="add('2')">2</button>
+            <button onclick="add('1')">1</button>
+            <button onclick="add('-')">-</button>
+            <br>
+            <button onclick="add('+')">+</button>
+            <button onclick="add('0')">0</button>
+            <button onclick="calcula()">=</button>
+            <button onclick="apagar()">c</button>
+            <br>
+        </div>
+        <div id="img">
+        <img src="https://thumbs.dreamstime.com/z/jogo-de-n%C3%BAmeros-coloridos-124228823.jpg" alt="">
+    </div>
+
+    </div>
+
+
+    <script>
+        function add(valor){
+            document.getElementById("display").value+=valor
+        }
+        function calcula(){
+            try{
+                let conta = document.getElementById("display").value
+                document.getElementById("display").value= eval(conta)
+            }catch{
+                alert("Erro na operçõa")
+            }
+        }
+        function apagar(){
+            let display= document.getElementById("display")
+            display.value=display.value.slice(0,-1)
+            
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícias da Casa</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #e6c4fa; /* Rosa clarinho */
+            margin: 0;
+            padding: 0;
+            color: #010000;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #060405; /* Rosa vibrante */
+        }
+
+        p {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .produto {
+            border: 2px solid #f4bbfe;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+            background-color: #daabd8;
+        }
+
+        .produto img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #681371;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #b33131;
+        }
+
+        #Carrinho {
+            background-color: #fff5fa;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        .obg {
+            margin-top: 30px;
+            text-align: center;
+            font-style: italic;
+            font-size: 16px;
+            color: #0df409;
+        }
+
+        .historia, .galaria {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #ffeef8;
+            border-radius: 10px;
+        }
+
+        .galeria img, .galaria video {
+            margin: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Seja bem-vindo à Delícias da Casa❗</h1>
+    <p>💕 brigadeiros feitos com amor 💕</p>
+
+    <div class="container">
+        <div class="produtos">
+            
+
+            <div class="produto">
+                <img src="https://recipesblob.oetker.com.br/assets/a81bc035eb7f407faaa2c93e04edaf78/360x400/bolo-de-aniversrio-de-chocolate.webp" alt="bolo">
+                <h3>🎂 Bolo de Aniversário</h3>
+                <p>R$ 60,00</p>
+                <button onclick="adicionarCarrinho('Bolo de Aniversário')">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="https://i.pinimg.com/474x/c4/88/93/c488938636a168859ae19eddaeee57e5.jpg" alt="docinhos">
+                <h3>🍫 Docinhos</h3>
+                <p>R$ 20,00</p>
+                <button onclick="adicionarCarrinho('Docinhos')">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="https://img.elo7.com.br/product/zoom/E1F55A/docinhos-para-festa-festa.jpg" alt="docinhos">
+                <h3>🍬 Docinhos Sortidos</h3>
+                <p>R$ 25,00</p>
+                <button onclick="adicionarCarrinho('Docinhos Sortidos')">Adicionar</button>
+            </div>
+        </div>
+
+        <div id="Carrinho">
+            <h2>🛒 Carrinho🛒</h2>
+            <ul id="listaCarrinho"></ul>
+            <button onclick="enviarPedido()">Enviar Pedido</button>
+        </div>
+
+        <div class="obg">
+            💖 Muito obrigada pela preferência! A equipe Delícias da Casa deseja a você um dia tão doce quanto nossos produtos❗
+        </div>
+
+        <div class="historia">
+            <h2>📖 Nossa História</h2>
+            <p>😃 Tudo começou em uma com a ideia💡. Em uma pequena cozinha com o sonho de espalhar alegria através dos sabores. A "Delícias da Casa" nasceu do amor pela confeitaria caseira, trazendo carinho e qualidade em cada pedacinho. Hoje somos referência em, vários brigadeiros deliciosos feitos com ingredientes frescos. Um toque de amor em cada receita❗</p>
+        </div>
+
+        <div class="galeria">
+            <h2>📷 Fotos e Vídeos</h2>
+            <img src="https://source.unsplash.com/200x150/?sweet,cake" alt="fotos">
+            <video width="200" controls>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        let carrinho = [];
+
+        function adicionarCarrinho(item) {
+            carrinho.push(item); // push = empure//
+            atualizarCarrinho();
+        }
+
+        function emoverItem(index) {
+            carrinho.splice(index, 1);// splice = remove//
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById("listaCarrinho");
+            lista.innerHTML = "";
+            carrinho.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.textContent = item + " ";
+                const btnRemover = document.createElement("button");
+                btnRemover.textContent = "🗑️Remover";
+                btnRemover.onclick = () => emoverItem(index);
+                li.appendChild(btnRemover);
+                lista.appendChild(li);
+            });
+        }
+
+        function enviarPedido() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            alert("Pedido enviado com sucesso! Obrigado por comprar conosco 💖");
+            carrinho = [];
+            atualizarCarrinho();
+        }
+    </script>
+</body>
+</html>

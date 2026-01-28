@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundo dos pet</title>
+<style>
+  .opcoes{
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .opcoes label{
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #imgpet{
+    border-radius: 20px;
+
+  }
+  h1{
+    display: flex;
+    justify-content:  space-between;
+    padding: 40px;
+  }
+  body{
+    padding: 10px;
+    color: rgb(8, 1, 1);
+    background-color: #a8ece9;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #preview{
+    display: none; /*serve para não mostrar um espaço vazio ou uma imagem quebrada na tela.*/
+    margin: 15px;
+    max-width: 400px;/* largura máxima */
+    max-height: 400px;/* altura máxima */
+    border-radius: 20px;
+    object-fit: cover; /* mantém sem distorcer */
+    
+  }
+
+</style>
+</head>
+
+<body>
+  <nav>
+    <h1>Seja bem vindo ao Mundo dos Pet</h1>
+      
+      <div id="caixa">
+                    <img src="https://th.bing.com/th/id/OIP.xKb-vQ9UXuE-eTVWw-zV9wAAAA?w=331&h=188&c=7&r=0&o=7&pid=1.7&rm=3" alt="img" id="imgpet">
+                    
+                    <form action="" method="post" enctype="multipart/form-data">
+                    
+                      <h3 class= "dados ">O que você deseja fazer? </h3>
+                      
+                      <br>
+
+                      <div class="opcoes">
+                        <!-- O (type="radio")serve para que o cliete faça o formulário e seja direcionado só para aquele objetivo. -->
+                        <label for="adotar"> 
+                          <input type="radio" name="tipo" id="adotar" value="adotar">🐶 Adotar
+                        </label>
+
+                        <label for="doar">
+                          <input type="radio" name="tipo" id="doar" value="doar">🐾 Doar
+                        </label>    
+
+                        <label for="cruzar">
+                          <input type="radio" name="tipo" id="cruzar" value="cruzar">❤️ Cruzar
+                        </label>
+                      </div>
+                      
+                      <br>
+
+                      <br>
+
+                      <label for="nome">😊Nome</label>
+                      <input type="text" id="nome" name="nome" class="estilo" placeholder=" nome completo"required ><!-- require o envio é obrigatorio -->
+                      <br>
+                      <br>
+                      <label for="email">Email:</label>
+                      <input type="email" name="nome" id="email"class="estilo" placeholder="danilo@gmail.com"required>
+                      <br>
+                      <br>
+                      <label for="tel">Telefone WhatsApp:</label>
+                      <input type="tel" name="tel" id="tel" class="estilo" placeholder="(81)9.8888-8888" required >
+                      <br>
+                      <br>
+                      <select name="estados" id="estados">
+                        <option value="AC">Acre (AC)</option>
+                        <option value="AL">Alagoas (AL)</option>
+                        <option value="AM">Amazonas (AM)</option>
+                        <option value="BA">Bahia (BA)</option>
+                        <option value="CE">Ceará (CE)</option>
+                        <option value="ES">Espírito Santo (ES)</option>
+                        <option value="GO">Goiás (GO)</option>
+                        <option value="DF">Distrito Federal (DF)</option>
+                        <option value="MA">Maranhão (MA)</option>
+                        <option value="MT">Mato Grosso (MT)</option>
+                        <option value="MS">Mato Grosso do Sul (MS)</option>
+                        <option value="MG">Minas Gerais (MG)</option>
+                        <option value="PA">Pará (PA)</option>
+                        <option value="PB">Paraíba (PB)</option>
+                        <option value="PE">Pernabuco(PE)</option>
+                        <option value="PR">Paraná (PR)</option>
+                        <option value="RJ">Rio de Janeiro (RJ)</option>
+                        <option value="RN">Rio Grande do Norte (RN)</option>
+                        <option value="RS">Rio Grande do Sul (RS)</option>
+                        <option value="RO">Rondônia (RO)</option>
+                        <option value="RR">Roraima (RR)</option>
+                        <option value="SC">Santa Catarina (SC)</option>
+                        <option value="SP">São Paulo (SP)</option>
+                        <option value="SE">Sergipe (SE)</option>
+                        <option value="TO">Tocantins (TO)</option>
+                      </select>
+                      <br>
+                      <br>
+                      <label for="cidade">Cidade:</label>
+                      <input type="text" name="cidade" class="estilo" id="cidade"required>
+                      <br>
+                      <br>
+                      <label for="bairro">Bairro:</label>
+                      <input type="text" name="bairro"  class="estilo" id="bairro" required>
+                      <br>
+                      <br>
+                      <label for="rua">Rua:</label>
+                      <input type="text" name="rua"  class="estilo" id="rua"required>
+                      <br>
+                      <br>
+                      <label for="numero">Número:</label>
+                      <input type="text" name="numero" class="estilo" id="numero"required>
+                      <br>
+                      <br>
+                      <label for="CEP">CEP:</label>
+                      <input type="text" name="cep"  class="estilo" id="CEP" required>
+                      <br>
+                      <br>
+                      <label for="senha">Cria uma senha:</label>
+                      <input type="password" name="senha" class="estilo" id="senha" required>
+                      <img src="" alt="">
+                    </form>
+                    
+                    <label for="fotoPet">📸 Foto do animal:</label>
+                    <input type="file" id="fotoPet" name="fotoPet" accept="image/*" required onchange="mostrarImagem(event)" > 
+                    <img src="" id="preview" alt=" ver antes de enviar">
+                    <br>
+                    
+
+        </div>
+  </nav>
+  <script>
+    function mostrarImagem(event) {
+      const imagem = document.getElementById("preview");
+      imagem.src = URL.createObjectURL(event.target.files[0]);
+      imagem.style.display = "block";
+    }
+
+  </script>
+
+</body>
+</html>
+<!-- meu objetivo -->
+<!--  quero que no próximo passo eu posso:
+
+✨ organizar visualmente os radios
+
+🎨 deixar o menu mais bonito
+
+🧠 fazer o formulário mudar conforme a escolha -->
